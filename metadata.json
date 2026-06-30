@@ -1,0 +1,8 @@
+{
+  "name": "Workplace Stress Relief Companion",
+  "description": "An interactive, mobile-optimized stress and anxiety relief companion for workers, featuring therapeutic procedural audio, breathing guidance, and AI-powered personalized coping grounding protocols.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
