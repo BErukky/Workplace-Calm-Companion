@@ -1,6 +1,7 @@
 import React from "react";
 import { Smile, Sparkles, ArrowRight } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
+import appLogo from "../assets/images/app_logo_1782859702783.jpg";
 
 interface WelcomeScreenProps {
   userName: string;
@@ -35,10 +36,13 @@ export default function WelcomeScreen({
       <div className="absolute top-1/3 left-1/4 w-[300px] h-[300px] bg-indigo-500/10 rounded-full blur-[100px] pointer-events-none" />
 
       {/* Header */}
-      <header className="z-10 max-w-5xl w-full mx-auto flex items-center gap-2">
-        <div className="p-2 bg-emerald-500 text-neutral-950 rounded-xl">
-          <Smile className="w-5 h-5" />
-        </div>
+      <header className="z-10 max-w-5xl w-full mx-auto flex items-center gap-3">
+        <img
+          src={appLogo}
+          alt="Workplace Calm Companion Logo"
+          className="w-8 h-8 rounded-xl object-cover border border-emerald-500/20 shadow-sm shadow-emerald-500/10"
+          referrerPolicy="no-referrer"
+        />
         <span className="text-xs font-bold uppercase tracking-widest text-emerald-400">
           Workplace Calm Companion
         </span>
@@ -173,8 +177,13 @@ export default function WelcomeScreen({
               transition={{ duration: 0.35 }}
               className="space-y-6 text-center"
             >
-              <div className="w-16 h-16 bg-emerald-500/15 text-emerald-400 rounded-3xl flex items-center justify-center mx-auto border border-emerald-500/20">
-                <Smile className="w-8 h-8" />
+              <div className="w-20 h-20 mx-auto">
+                <img
+                  src={appLogo}
+                  alt="Workplace Calm Companion Emblem"
+                  className="w-full h-full rounded-2xl object-cover border border-emerald-500/30 shadow-lg shadow-emerald-500/10"
+                  referrerPolicy="no-referrer"
+                />
               </div>
 
               <div className="space-y-2">

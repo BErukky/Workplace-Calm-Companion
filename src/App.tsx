@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { Smile, CheckCircle, Activity } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
+import appLogo from "./assets/images/app_logo_1782859702783.jpg";
 
 // Sub-components
 import SoundscapeMixer from "./components/SoundscapeMixer";
@@ -260,9 +261,12 @@ export default function App() {
           <header id="app-header" className="bg-white border-b border-neutral-150/80 sticky top-0 z-50 py-4 px-6 shadow-xs">
             <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
               <div className="flex items-center gap-3">
-                <div id="app-icon-bubble" className="p-2.5 bg-emerald-500 text-white rounded-2xl shadow-sm shadow-emerald-100">
-                  <Smile className="w-6 h-6" />
-                </div>
+                <img
+                  src={appLogo}
+                  alt="Workplace Calm Companion Logo"
+                  className="w-12 h-12 rounded-2xl object-cover border border-emerald-500/20 shadow-sm shadow-emerald-500/10"
+                  referrerPolicy="no-referrer"
+                />
                 <div>
                   <h1 id="app-heading-title" className="text-xl font-extrabold text-neutral-900 tracking-tight">
                     Workplace Calm Companion

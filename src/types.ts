@@ -27,3 +27,4 @@ export interface BreathingPattern {
   description: string;
   benefit: string;
 }
+
