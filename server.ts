@@ -34,27 +34,37 @@ function getAiClient(): GoogleGenAI {
 
 // 1. API: Custom stress-relief grounding generation endpoint
 app.post("/api/stress-relief", async (req, res) => {
-  try {
-    const { role, trigger, customTrigger, moodLevel } = req.body;
-    const finalTrigger = trigger === "Custom" ? (customTrigger || "general work tension") : trigger;
+  const { role, trigger, customTrigger, moodLevel } = req.body;
+  const finalTrigger = trigger === "Custom" ? (customTrigger || "general work tension") : trigger;
 
+  // Reusable fallback response if API key is invalid/unconfigured or API call throws an error
+  const fallbackResponse = {
+    isMock: true,
+    mindfulReframing: `It is completely natural to feel stressed as a ${role} facing "${finalTrigger}". Right now, your nervous system is in a high-alert 'fight or flight' state. This is just your body attempting to protect you under pressure, but you are safe and in control.`,
+    affirmation: "I am doing the best I can with the resources I have right now. It is safe to pause and breathe.",
+    somaticRelease: [
+      "Sit comfortably and drop your shoulders away from your ears. Slowly tilt your head to the left, holding for 15 seconds, then to the right.",
+      "Squeeze both fists tightly for 5 seconds, then completely release them, feeling the tension drain out of your fingers.",
+      "Inhale deeply through your nose for 4 seconds, hold for 4 seconds, and exhale with a gentle sigh through your mouth."
+    ],
+    microBreakAction: "Stare out a window at a distant object for 20 seconds, letting your eye muscles completely relax from screen strain."
+  };
+
+  const apiKey = process.env.GEMINI_API_KEY;
+  const isUnconfiguredKey = !apiKey || apiKey.includes("MY_GEMINI_API_KEY") || apiKey.includes("YOUR_GEMINI_API_KEY") || apiKey === "";
+
+  if (isUnconfiguredKey) {
+    console.warn("Using local fallback stress relief guide because GEMINI_API_KEY is not configured.");
+    return res.status(200).json(fallbackResponse);
+  }
+
+  try {
     let ai;
     try {
       ai = getAiClient();
     } catch (err: any) {
-      // Graceful fallback if API key is missing, so users can still experience the app interface
-      console.warn("Gemini client initialization failed:", err.message);
-      return res.status(200).json({
-        isMock: true,
-        mindfulReframing: `It is completely natural to feel stressed as a ${role} facing "${finalTrigger}". Right now, your nervous system is in a high-alert 'fight or flight' state. This is just your body attempting to protect you under pressure, but you are safe and in control.`,
-        affirmation: "I am doing the best I can with the resources I have right now. It is safe to pause and breathe.",
-        somaticRelease: [
-          "Sit comfortably and drop your shoulders away from your ears. Slowly tilt your head to the left, holding for 15 seconds, then to the right.",
-          "Squeeze both fists tightly for 5 seconds, then completely release them, feeling the tension drain out of your fingers.",
-          "Inhale deeply through your nose for 4 seconds, hold for 4 seconds, and exhale with a gentle sigh through your mouth."
-        ],
-        microBreakAction: "Stare out a window at a distant object for 20 seconds, letting your eye muscles completely relax from screen strain."
-      });
+      console.warn("Gemini client initialization failed, falling back:", err.message);
+      return res.status(200).json(fallbackResponse);
     }
 
     const prompt = `A user is experiencing workplace stress. Here is their profile:
@@ -99,8 +109,9 @@ Generate a high-quality, personalized grounding package to help them reset their
     const data = JSON.parse(response.text || "{}");
     res.json(data);
   } catch (error: any) {
-    console.error("Error generating stress relief guide:", error);
-    res.status(500).json({ error: error.message || "Failed to generate stress relief guide" });
+    console.warn("Failed calling Gemini API. Falling back to offline therapeutic content. Error details:", error.message || error);
+    // Graceful fallback to return therapeutic content directly rather than failing
+    res.status(200).json(fallbackResponse);
   }
 });
 

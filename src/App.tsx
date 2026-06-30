@@ -398,7 +398,7 @@ export default function App() {
           {/* Somatic Recovery Package View */}
           <div id="grounding-results-container" className="flex-1">
             <AnimatePresence mode="wait">
-              {isLoading && (
+              {isLoading ? (
                 <motion.div
                   key="loading-skeleton"
                   initial={{ opacity: 0 }}
@@ -417,9 +417,7 @@ export default function App() {
                     </p>
                   </div>
                 </motion.div>
-              )}
-
-              {apiError && (
+              ) : apiError ? (
                 <motion.div
                   key="error-box"
                   initial={{ opacity: 0, y: 10 }}
@@ -441,9 +439,7 @@ export default function App() {
                     </div>
                   </div>
                 </motion.div>
-              )}
-
-              {groundingGuide && !isLoading && (
+              ) : groundingGuide ? (
                 <motion.div
                   key="grounding-guide-content"
                   initial={{ opacity: 0, y: 15 }}
@@ -619,24 +615,36 @@ export default function App() {
                   )}
 
                 </motion.div>
-              )}
-
-              {!groundingGuide && !isLoading && (
+              ) : (
                 <motion.div
                   key="no-guide-prompt"
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
-                  className="bg-neutral-100 rounded-3xl p-8 text-center border-2 border-dashed border-neutral-200 h-80 flex flex-col items-center justify-center space-y-3"
+                  className="bg-neutral-100 rounded-3xl p-8 border-2 border-dashed border-neutral-200 flex flex-col justify-between"
                 >
-                  <div className="p-3 bg-white text-neutral-400 rounded-2xl shadow-xs">
-                    <Sparkles className="w-6 h-6" />
+                  <div className="text-center space-y-3 py-4">
+                    <div className="p-3 bg-white text-neutral-400 rounded-2xl shadow-xs inline-block">
+                      <Sparkles className="w-6 h-6 text-emerald-500" />
+                    </div>
+                    <div>
+                      <h3 className="font-bold text-neutral-800">What is a Grounding Protocol?</h3>
+                      <p className="text-xs text-neutral-500 max-w-sm mx-auto mt-1 leading-relaxed">
+                        A <strong>grounding protocol</strong> is a scientifically proven therapeutic practice designed to bring your mind and body back to the present moment when experiencing high anxiety, intense stress, or panic. 
+                      </p>
+                      <p className="text-xs text-neutral-500 max-w-sm mx-auto mt-2 leading-relaxed">
+                        It works by interrupting the sympathetic nervous system's <strong>"fight-or-flight"</strong> loop using physical (somatic) exercises, sensory shifts, and focused awareness to trigger the vagus nerve and promote active relaxation.
+                      </p>
+                    </div>
                   </div>
-                  <div>
-                    <h3 className="font-semibold text-neutral-700">No active grounding protocol</h3>
-                    <p className="text-xs text-neutral-500 max-w-sm mx-auto mt-1">
-                      Complete the nervous system stress profile above and generate a plan to get tailored desk releases and somatic insights.
-                    </p>
+
+                  <div className="bg-white p-4 rounded-2xl border border-neutral-200/60 mt-4 text-xs text-neutral-600 text-left">
+                    <p className="font-semibold text-neutral-800 mb-1">How to use this tool:</p>
+                    <ol className="list-decimal list-inside space-y-1">
+                      <li>Enter your current occupation & direct stress trigger above.</li>
+                      <li>Click <strong>"Generate Grounding Protocol"</strong> to receive a tailored 2-minute reset.</li>
+                      <li>Engage the somatic desensitization steps and mark them as complete.</li>
+                    </ol>
                   </div>
                 </motion.div>
               )}
